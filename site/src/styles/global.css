@@ -21,7 +21,7 @@ h1{margin:0;font-weight:600;font-size:clamp(44px,5.6vw,92px);line-height:1;lette
 .actions button:hover{border-color:#fff}.actions button:first-child:hover{background:#d9e0f5}
 .photo-wrap{position:relative;flex:none;margin-block:-20px;margin-inline-end:6vw}
 .photo{display:block;width:clamp(180px,16vw,260px);aspect-ratio:1;object-fit:cover;object-position:50% 25%;border-radius:50%;filter:grayscale(1) contrast(1.08)}
-.phones{position:absolute;top:170%;left:50%;transform:translate(-78%,0);width:clamp(66px,6.6vw,100px);aspect-ratio:480/1039;z-index:2}
+.phones{position:absolute;top:170%;left:50%;transform:translate(-78%,-20px);width:clamp(66px,6.6vw,100px);aspect-ratio:480/1039;z-index:2}
 .phone-item{position:absolute;display:block;animation:phoneBob var(--dur,5s) ease-in-out infinite;animation-delay:var(--delay,0s)}
 .phone-item.pos-front{inset:0;z-index:3;--dur:5s;--delay:0s}
 .phone-item.pos-left{left:-98%;top:8%;width:90%;aspect-ratio:480/1039;z-index:1;--dur:4.2s;--delay:.4s}
@@ -47,7 +47,6 @@ h1{margin:0;font-weight:600;font-size:clamp(44px,5.6vw,92px);line-height:1;lette
 .phone-item:hover .app-name,.phone-item:focus-visible .app-name{background:#fff;color:#000}
 @keyframes phoneBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 @media(prefers-reduced-motion:reduce){.phone-item{animation:none}.phone-item .tilt{transition:none}}
-.phone-mobile{display:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .hero{position:relative;background:#000;overflow:hidden}
 .band{height:clamp(300px,30vw,520px)}
@@ -83,23 +82,6 @@ h1{margin:0;font-weight:600;font-size:clamp(44px,5.6vw,92px);line-height:1;lette
  .bar{position:absolute;bottom:20px}
  .bar button{padding-inline:10px;font-size:14px}
 }
-/* the hero phones get their own space below the photo, one at a time, only
-   where there is enough height left that the CTA buttons stay on the first
-   screen; otherwise they stay hidden (see the unconditional .phone-mobile
-   rule above the media queries) */
-@media(max-width:760px) and (min-height:740px){
- .phone-mobile{display:block;margin-top:8px}
- .pm-window{overflow:hidden;width:clamp(72px,20vw,100px);margin:0 auto;touch-action:pan-y}
- .pm-track{display:flex;transition:transform .5s cubic-bezier(.4,0,.2,1)}
- .pm-slide{flex:0 0 100%;display:flex;flex-direction:column;align-items:center;text-decoration:none}
- .pm-slide .tilt{position:relative;inset:auto;width:100%;aspect-ratio:480/1039}
- .pm-name{margin-top:4px;font-size:11px;font-weight:500;color:#fff;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
- .pm-dots{display:flex;justify-content:center;gap:6px;margin-top:6px}
- .pm-dots button{width:18px;height:28px;border:0;background:none;padding:0;display:grid;place-items:center;cursor:pointer}
- .pm-dots button::before{content:"";width:6px;height:6px;border-radius:99px;background:rgba(255,255,255,.45);transition:width .3s,background .3s}
- .pm-dots button[aria-current=true]::before{width:16px;background:var(--red)}
-}
-@media(prefers-reduced-motion:reduce){.pm-track{transition:none}}
 .bar{position:absolute;left:auto;right:5vw;bottom:20px;transform:none;background:#000;color:#c3cadb;border:1px solid #59627a;padding:0;z-index:2}
 .bar button{font-size:14px;padding-inline:14px}
 .bar button[aria-pressed=true]{background:#fff;color:#000}
