@@ -4,7 +4,7 @@
 - Astro + Sanity, hosted on GitHub Pages (not Vercel or Netlify).
 - Very light and fast; adding projects and achievements must be easy.
 - Repository for a user site: `kaziabid-one.github.io` (change if the GitHub username changes again).
-- Public email: kaziabidoff@gmail.com. No phone number.
+- Public email: kaziabid.one@gmail.com. No phone number.
 - Deploy via `.github/workflows/deploy.yml` (GitHub Actions, `withastro/action`): runs on push to `main` touching `site/**`, on manual dispatch, and on a `repository_dispatch` event of type `sanity-publish`. The Sanity publish webhook posts that event straight to GitHub's dispatches API — no extra server. Needs a GitHub PAT, set only in the Sanity webhook's Authorization header, never a repo secret or a committed file.
 
 ## Still missing
