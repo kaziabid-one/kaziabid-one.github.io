@@ -42,13 +42,6 @@ if(!still)setInterval(()=>{if(paused||document.hidden)return;drop.className='dro
 const key=$('#key'),words=CONTENT.keywords;let k=0;
 $('#keys').textContent=words.join(', ');key.textContent=words[0];
 if(!still)setInterval(()=>{if(paused||document.hidden)return;key.className='out';setTimeout(()=>{k=(k+1)%words.length;key.textContent=words[k];key.className=''},420)},2600);
-const phoneTilt=$('.phone-tilt');
-if(phoneTilt&&!still)addEventListener('mousemove',e=>{
-const r=phoneTilt.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
-const dx=Math.max(-1,Math.min(1,(e.clientX-cx)/180)),dy=Math.max(-1,Math.min(1,(e.clientY-cy)/180));
-phoneTilt.style.setProperty('--tx',(dx*6).toFixed(2)+'deg');
-phoneTilt.style.setProperty('--ty',(-dy*5).toFixed(2)+'deg')
-});
 const wave=startWave($('#wave'),$('.copy'),still);
 const paint=startPaint($('#paint'),$('.band'),still);
 const label=()=>$('#pause').textContent=paused?'Play motion':'Pause motion';label();
