@@ -49,6 +49,8 @@ $('#pause').onclick=()=>{paused=!paused;wave.pause(paused);paint.pause(paused);l
 let t;const say=m=>{$('#note').textContent=m;clearTimeout(t);t=setTimeout(()=>$('#note').textContent='',3000)};
 $('#cv').onclick=()=>CONTENT.cvFile?open(CONTENT.cvFile,'_blank'):say('The CV file is not added yet.');
 $('#mail').onclick=()=>location.href='mailto:'+CONTENT.email;
+const scrollCue=$('.scroll-cue');
+if(scrollCue){const onScroll=()=>scrollCue.classList.toggle('faded',scrollY>40);addEventListener('scroll',onScroll,{passive:true});onScroll()}
 }</script>
 <script is:inline src="/site.js"></script>
 </body></html>
