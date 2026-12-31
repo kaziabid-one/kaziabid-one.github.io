@@ -40,6 +40,13 @@ $('#keys').textContent=words.map(w=>w.text).join(', ');key.textContent=words[0].
 if(!still)setInterval(()=>{if(paused||document.hidden)return;key.className='out';logosRow.querySelectorAll('.drop').forEach(d=>d.className='drop out');setTimeout(()=>{k=(k+1)%words.length;key.textContent=words[k].text;key.className='';renderLogos(words[k])},420)},2600);
 const wave=startWave($('#wave'),$('.copy'),still);
 const paint=startPaint($('#paint'),$('.band'),still);
+const meter=$('.meter'),pin=$('.meter-pin');
+if(meter&&pin&&!still){
+ let on=true,mt;
+ const glide=()=>{pin.style.left=(8+Math.random()*84)+'%';mt=setTimeout(glide,1300+Math.random()*1700)};
+ new IntersectionObserver(e=>{on=e[0].isIntersecting;if(on){if(!mt)mt=setTimeout(glide,1300+Math.random()*1700)}else{clearTimeout(mt);mt=null}}).observe(meter);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(mt);mt=null}else if(on&&!mt)mt=setTimeout(glide,400)});
+}
 const label=()=>$('#pause').textContent=paused?'Play motion':'Pause motion';label();
 $('#pause').onclick=()=>{paused=!paused;wave.pause(paused);paint.pause(paused);label()};
 let t;const say=m=>{$('#note').textContent=m;clearTimeout(t);t=setTimeout(()=>$('#note').textContent='',3000)};
