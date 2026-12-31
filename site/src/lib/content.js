@@ -77,7 +77,9 @@ async function fetchFromSanity(projectId, dataset) {
     logos: data.settings.logos || [],
     availability: data.settings.availability,
     email: data.settings.email,
-    cvFile: data.settings.cvFile || '',
+    // No CV uploaded in Studio yet: fall back to the local public/cv.pdf,
+    // same as content.json. An uploaded Studio file takes over automatically.
+    cvFile: data.settings.cvFile || fallbackContent.cvFile,
     github: data.settings.github,
     linkedin: data.settings.linkedin,
     contactText: data.settings.contactText,
