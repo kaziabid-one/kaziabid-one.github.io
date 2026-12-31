@@ -89,8 +89,9 @@ h1{margin:0;font-weight:600;font-size:clamp(44px,5.6vw,92px);line-height:1;lette
 .bar button{font-size:14px;padding-inline:14px}
 .bar button[aria-pressed=true]{background:#fff;color:#000}
 nav{align-items:center}
-.drop{position:relative;width:44px;height:44px;margin-right:auto;display:grid;place-items:center;border-radius:50%;background:#000;border:1px solid #343c58;transition:color .3s}
-.drop svg{width:24px;height:24px;fill:currentColor}
+.skill-logos{display:flex;flex-wrap:wrap;gap:10px;margin:clamp(14px,3vh,22px) 0 0}
+.drop{position:relative;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:#000;border:1px solid #343c58;transition:color .3s}
+.drop svg{width:22px;height:22px;fill:currentColor}
 .drop i{position:absolute;inset:-1px;border-radius:50%;border:1.5px solid currentColor;opacity:0;pointer-events:none}
 .drop.out svg{animation:melt .42s ease-in forwards}
 .drop.in svg{animation:fall .75s cubic-bezier(.25,.8,.35,1) both}
@@ -98,7 +99,7 @@ nav{align-items:center}
 @keyframes melt{to{opacity:0;transform:translateY(7px) scale(1.15,.7);filter:blur(4px)}}
 @keyframes fall{0%{opacity:0;transform:translateY(-12px) scale(.3,.55);filter:blur(4px);border-radius:50%}55%{opacity:1;transform:translateY(1px) scale(1.14,.88);filter:blur(1px)}78%{transform:scale(.95,1.05);filter:none}100%{opacity:1;transform:none}}
 @keyframes ripple{0%{opacity:.8;transform:scale(.55)}100%{opacity:0;transform:scale(1.35)}}
-@media(max-width:760px){.drop{order:-1;width:40px;height:40px;flex:none;margin:0 calc(100% - 40px) 0 0}.drop svg{width:22px;height:22px}}
+@media(max-width:760px){.skill-logos{gap:8px}.drop{width:36px;height:36px}.drop svg{width:20px;height:20px}}
 /* name at the top, buttons at the foot of the first screen */
 .main{justify-content:flex-start;padding:clamp(40px,12vh,130px) 0 clamp(28px,6vh,64px)}
 .copy{flex:1;display:flex;flex-direction:column;align-items:flex-start}

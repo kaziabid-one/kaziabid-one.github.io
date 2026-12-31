@@ -26,16 +26,35 @@ export const siteSettings = defineType({
     defineField({
       name: "keywords",
       title: "Keywords",
-      description: "Phrases that take turns under the name.",
+      description: "Phrases that take turns under the name, each with its own logos.",
       type: "array",
-      of: [{ type: "string" }],
-    }),
-    defineField({
-      name: "logos",
-      title: "Skill logos",
-      description: "The logos that take turns at the top right.",
-      type: "array",
-      of: [{ type: "string" }],
+      of: [
+        {
+          type: "object",
+          name: "keyword",
+          fields: [
+            defineField({
+              name: "text",
+              title: "Phrase",
+              type: "string",
+              validation: (Rule) => Rule.required(),
+            }),
+            defineField({
+              name: "logos",
+              title: "Logos",
+              description: "The tool logos shown under this phrase.",
+              type: "array",
+              of: [{ type: "string" }],
+            }),
+          ],
+          preview: {
+            select: { title: "text", logos: "logos" },
+            prepare({ title, logos }) {
+              return { title, subtitle: (logos || []).join(", ") };
+            },
+          },
+        },
+      ],
     }),
     defineField({
       name: "availability",

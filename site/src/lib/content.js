@@ -48,7 +48,7 @@ async function fetchFromSanity(projectId, dataset) {
 
   const data = await client.fetch(`{
     "settings": *[_type == "siteSettings"][0]{
-      name, headline, line, keywords, logos, availability, email, github, linkedin, contactText,
+      name, headline, line, keywords, availability, email, github, linkedin, contactText,
       "cvFile": cvFile.asset->url
     },
     "projects": *[_type == "project"] | order(order asc){
@@ -74,7 +74,6 @@ async function fetchFromSanity(projectId, dataset) {
     headline: data.settings.headline,
     line: data.settings.line,
     keywords: data.settings.keywords || [],
-    logos: data.settings.logos || [],
     availability: data.settings.availability,
     email: data.settings.email,
     // No CV uploaded in Studio yet: fall back to the local public/cv.pdf,
