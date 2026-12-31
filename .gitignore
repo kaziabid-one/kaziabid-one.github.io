@@ -1,0 +1,8 @@
+private/
+.env
+.env.*
+node_modules/
+dist/
+.astro/
+.DS_Store
+assets/

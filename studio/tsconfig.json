@@ -1,0 +1,5 @@
+{
+  "extends": "@sanity/tsconfig/recommended",
+  "include": ["./**/*.ts", "./**/*.tsx"],
+  "exclude": ["node_modules", "dist"]
+}

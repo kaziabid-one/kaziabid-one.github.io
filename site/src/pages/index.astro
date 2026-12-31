@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import ProjectsRibbon from '../components/ProjectsRibbon.astro';
+import ProjectsSection from '../components/ProjectsSection.astro';
+import CertificatesSection from '../components/CertificatesSection.astro';
+import ExperienceSection from '../components/ExperienceSection.astro';
+import DesignSection from '../components/DesignSection.astro';
+import ContactFooter from '../components/ContactFooter.astro';
+import PictureDialog from '../components/PictureDialog.astro';
+---
+
+<BaseLayout>
+	<Hero />
+	<main>
+		<ProjectsRibbon />
+		<ProjectsSection />
+		<CertificatesSection />
+		<ExperienceSection />
+		<DesignSection />
+	</main>
+	<ContactFooter />
+	<PictureDialog />
+</BaseLayout>
