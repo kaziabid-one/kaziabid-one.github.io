@@ -21,11 +21,11 @@ h1{margin:0;font-weight:600;font-size:clamp(44px,5.6vw,92px);line-height:1;lette
 .actions button:hover{border-color:#fff}.actions button:first-child:hover{background:#d9e0f5}
 .photo-wrap{position:relative;flex:none;margin-block:-20px;margin-inline-end:6vw}
 .photo{display:block;width:clamp(180px,16vw,260px);aspect-ratio:1;object-fit:cover;object-position:50% 25%;border-radius:50%;filter:grayscale(1) contrast(1.08)}
-.phones{position:absolute;top:170%;left:50%;transform:translate(-74%,0);width:clamp(50px,5.2vw,78px);aspect-ratio:480/1039;z-index:2}
+.phones{position:absolute;top:170%;left:50%;transform:translate(-78%,0);width:clamp(66px,6.6vw,100px);aspect-ratio:480/1039;z-index:2}
 .phone-item{position:absolute;display:block;animation:phoneBob var(--dur,5s) ease-in-out infinite;animation-delay:var(--delay,0s)}
 .phone-item.pos-front{inset:0;z-index:3;--dur:5s;--delay:0s}
-.phone-item.pos-left{left:-66%;top:15%;width:58%;aspect-ratio:480/1039;z-index:1;--dur:4.2s;--delay:.4s}
-.phone-item.pos-right{right:-66%;top:15%;width:58%;aspect-ratio:480/1039;z-index:1;--dur:4.6s;--delay:.8s}
+.phone-item.pos-left{left:-98%;top:8%;width:90%;aspect-ratio:480/1039;z-index:1;--dur:4.2s;--delay:.4s}
+.phone-item.pos-right{right:-98%;top:8%;width:90%;aspect-ratio:480/1039;z-index:1;--dur:4.6s;--delay:.8s}
 .phone-item:hover,.phone-item:focus-visible{z-index:6}
 .phone-item .tilt{position:absolute;inset:0;display:block;border-radius:18%;transform-style:preserve-3d;transition:transform .3s ease-out;filter:drop-shadow(0 10px 16px rgba(0,0,0,.55))}
 .pos-front .tilt{transform:perspective(600px) rotateY(-6deg) rotateX(4deg)}
@@ -72,7 +72,7 @@ h1{margin:0;font-weight:600;font-size:clamp(44px,5.6vw,92px);line-height:1;lette
  nav{justify-content:flex-start;gap:0 min(14px,3vw);padding:12px 0}nav a{font-size:clamp(13.5px,3.9vw,15px)}
  .main{justify-content:flex-start;padding:24px 0 170px}
  .top{gap:12px}h1{font-size:clamp(34px,10.6vw,60px)}.photo-wrap{align-self:flex-start;margin-block:6px 74px;margin-inline-end:0}.photo{width:clamp(92px,26vw,130px)}
- .phones{width:clamp(26px,9vw,34px);top:92%}.pos-left{left:-54%}.pos-right{right:-54%}
+ .phones{width:clamp(24px,8.4vw,32px);top:92%;transform:translate(-60%,0)}.pos-left{left:-86%;width:78%}.pos-right{right:-86%;width:78%}
  .bar{position:absolute;bottom:20px}
  .bar button{padding-inline:10px;font-size:14px}
 }
