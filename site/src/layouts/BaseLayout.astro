@@ -38,6 +38,23 @@ const logoIcon=n=>'<span class="drop in" style="color:'+COLORS[n]+'" title="'+n+
 const renderLogos=w=>logosRow.innerHTML=(w.logos||[]).filter(n=>LOGOS[n]).map(logoIcon).join('');
 $('#keys').textContent=words.map(w=>w.text).join(', ');key.textContent=words[0].text;renderLogos(words[0]);
 if(!still)setInterval(()=>{if(paused||document.hidden)return;key.className='out';logosRow.querySelectorAll('.drop').forEach(d=>d.className='drop out');setTimeout(()=>{k=(k+1)%words.length;key.textContent=words[k].text;key.className='';renderLogos(words[k])},420)},2600);
+const pmTrack=$('#pmTrack'),pmDots=$('#pmDots');
+if(pmTrack){
+const pmItems=$$('.phone-item').map(it=>({href:it.getAttribute('href'),label:it.getAttribute('aria-label'),name:it.querySelector('.app-name').textContent,img:it.querySelector('.screen img').getAttribute('src')}));
+pmTrack.innerHTML=pmItems.map(p=>`<a class="pm-slide" href="${p.href}" target="_blank" rel="noopener" aria-label="${p.label}"><span class="tilt"><span class="device"><span class="screen"><img src="${p.img}" alt="" loading="lazy"></span><span class="notch"></span><span class="btn vol1"></span><span class="btn vol2"></span><span class="btn pwr"></span></span></span><span class="pm-name">${p.name}</span></a>`).join('');
+pmDots.innerHTML=pmItems.map(p=>`<button type="button" aria-label="Show ${p.name}"></button>`).join('');
+const pmSlides=[...pmTrack.children],pmDotEls=[...pmDots.children];let pp=0;
+const pmGo=n=>{pp=(n+pmSlides.length)%pmSlides.length;pmTrack.style.transform='translateX(-'+(100*pp)+'%)';pmDotEls.forEach((d,i)=>d.setAttribute('aria-current',i===pp));pmSlides.forEach((s,i)=>s.inert=i!==pp)};
+pmGo(0);
+let pmTimer;const pmReset=()=>{clearInterval(pmTimer);if(!still)pmTimer=setInterval(()=>{if(!paused&&!document.hidden)pmGo(pp+1)},3000)};pmReset();
+pmDotEls.forEach((d,n)=>d.onclick=()=>{pmGo(n);pmReset()});
+let pmX=0,pmDX=0,pmDragging=false,pmSwiped=false;
+pmTrack.addEventListener('pointerdown',e=>{pmDragging=true;pmSwiped=false;pmX=e.clientX;pmDX=0;pmTrack.setPointerCapture(e.pointerId)});
+pmTrack.addEventListener('pointermove',e=>{if(pmDragging)pmDX=e.clientX-pmX});
+pmTrack.addEventListener('pointerup',()=>{if(!pmDragging)return;pmDragging=false;if(Math.abs(pmDX)>40){pmSwiped=true;pmGo(pp+(pmDX<0?1:-1))}pmReset()});
+pmTrack.addEventListener('pointercancel',()=>pmDragging=false);
+pmTrack.addEventListener('click',e=>{if(pmSwiped){e.preventDefault();pmSwiped=false}});
+}
 const wave=startWave($('#wave'),$('.copy'),still);
 const paint=startPaint($('#paint'),$('.band'),still);
 const label=()=>$('#pause').textContent=paused?'Play motion':'Pause motion';label();
