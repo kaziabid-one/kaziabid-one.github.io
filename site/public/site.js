@@ -69,7 +69,8 @@ const openProject = id => { const a = q('#p-' + id); a.querySelector('details').
 const ribbon = startRibbon(q('#ribbon'), C.projects, still, openProject);
 const paint = startPaint(q('#paint2'), q('.band2'), still);
 // subtle paint waves marking the seams between sections, alternating sides
-const seams = [['#paintA', '#seamA', 'left'], ['#paintB', '#seamB', 'right'], ['#paintC', '#seamC', 'left']]
+const seams = [['#paintA', '#seamA', 'left'], ['#paintD', '#seamD', 'right'], ['#paintB', '#seamB', 'left'], ['#paintC', '#seamC', 'right'],
+  ['#paintRibbon', '#edgeRibbon', 'left'], ['#paintEdgeProjects', '#edgeProjects', 'right'], ['#paintEdgeExperience', '#edgeExperience', 'left']]
   .map(([canvasSel, bandSel, side]) => { const el = q(canvasSel), band = q(bandSel); if (!el || !band) return null; const p = startPaint(el, band, still); p.side(side); return p; })
   .filter(Boolean);
 q('#pause').addEventListener('click', () => { const stopped = q('#pause').textContent.startsWith('Play'); ribbon.pause(stopped); paint.pause(stopped); seams.forEach(p => p.pause(stopped)); window.stopShows(stopped); });
