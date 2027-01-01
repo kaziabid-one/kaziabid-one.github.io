@@ -236,7 +236,6 @@ summary::before{color:var(--red)}
 .track2{display:flex;transition:transform .7s cubic-bezier(.4,0,.2,1)}
 .track2 .pic{flex:0 0 100%;aspect-ratio:16/10;border:0;border-radius:0;background:#10142b}
 .track2 .pic:hover{transform:none;box-shadow:none}
-.track2 .fit img{object-fit:contain}
 .dots{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:8px}
 .dots button{width:30px;height:44px;border:0;background:none;padding:0;min-height:44px;display:grid;place-items:center;color:#fff}
 .dots button::before{content:"";width:9px;height:9px;border-radius:99px;background:rgba(255,255,255,.45);transition:width .3s,background .3s}
@@ -256,3 +255,22 @@ footer{position:relative;overflow:hidden}
 .go a{display:inline-block;padding:8px 0}
 .slide a{display:inline-block;padding:6px 2px;min-width:24px}
 main summary::before{color:#b2283a}
+/* flat phone mockup: the hero's device/screen/notch, without the 3D tilt or animation */
+.phone-mock{position:relative;display:block;aspect-ratio:390/844;border-radius:18%}
+.phone-mock .device{filter:drop-shadow(0 8px 18px rgba(10,14,30,.3))}
+.pic.phone{border:0;background:none;padding:0}
+.pic .phone-mock{width:100%}
+/* shelves: a desktop shot sitting among phone screens gets more room */
+.shelf.phones .pic.wide{grid-column:span 3;aspect-ratio:16/10}
+@media(max-width:860px){.shelf.phones .pic.wide{grid-column:span 2}}
+/* a slideshow of phone screens: each one floats centred in the dark display */
+.media.show.phones .track2 .pic{aspect-ratio:auto;display:flex;align-items:center;justify-content:center;padding:clamp(18px,3vw,36px) 0}
+.media.show.phones .track2 .pic .phone-mock{width:min(260px,58%)}
+/* a mix of desktop and phone shots in one shelf row: the phone keeps its own shape */
+.shelf.mix .pic.phone{display:flex;align-items:center;justify-content:center}
+.shelf.mix .pic.phone .phone-mock{width:auto;height:100%}
+/* a project with both a desktop and a phone shot: side by side, never a carousel */
+.media.paired{display:flex;align-items:center;justify-content:center;gap:clamp(14px,2.4vw,28px);max-height:80vh}
+.media.paired .pic{margin:0;flex:none}
+.media.paired .pic:not(.phone){flex:1 1 0;aspect-ratio:3/2;border-radius:8px}
+.media.paired .pic.phone{width:clamp(110px,22%,190px)}

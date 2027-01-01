@@ -6,9 +6,14 @@ document.querySelectorAll('[data-c]').forEach(e => e.textContent = C[e.dataset.c
 const out = (t, u) => el('a', { href: u, target: '_blank', rel: 'noopener', text: t });
 const big = q('#big'), bigBody = q('#big div');
 const src = n => IMAGE_URLS[n] || `img/${n}.jpg`;
-const pic = (n, label, cls = '') => {
-  const b = el('button', { class: 'pic ' + cls, type: 'button', 'aria-label': 'Open picture: ' + label }, el('img', { src: src(n), alt: label, loading: 'lazy' }));
-  b.onclick = () => { bigBody.replaceChildren(el('img', { src: src(n), alt: label })); big.className = n.startsWith('butler') || n === 'rentnest-phone' ? 'narrow' : ''; big.showModal(); big.scrollTop = 0; };
+// A phone-shaped screenshot: shown in the flat phone mockup, not a plain picture frame.
+const isPhoneShot = n => /butler|phone|mobile/.test(n);
+const pic = (n, label, cls = '', phone = false) => {
+  const inner = phone
+    ? el('span', { class: 'phone-mock' }, el('span', { class: 'device' }, el('span', { class: 'screen' }, el('img', { src: src(n), alt: label, loading: 'lazy' })), el('span', { class: 'notch' })))
+    : el('img', { src: src(n), alt: label, loading: 'lazy' });
+  const b = el('button', { class: ['pic', phone ? 'phone' : '', cls].filter(Boolean).join(' '), type: 'button', 'aria-label': 'Open picture: ' + label }, inner);
+  b.onclick = () => { bigBody.replaceChildren(el('img', { src: src(n), alt: label })); big.className = isPhoneShot(n) ? 'narrow' : ''; big.showModal(); big.scrollTop = 0; };
   return b;
 };
 big.querySelector('button').onclick = () => big.close();
@@ -17,7 +22,13 @@ big.addEventListener('click', e => e.target === big && big.close());
 // A project with several pictures shows them as a slideshow, moving right to left.
 const shows = []; let stopped = false;
 function show(p) {
-  const track = el('div', { class: 'track2' }, ...p.images.map((n, i) => pic(n, `${p.name}, screen ${i + 1}`, /butler|phone/.test(n) ? 'fit' : '')));
+  const phoneImgs = p.images.filter(isPhoneShot), deskImgs = p.images.filter(n => !isPhoneShot(n));
+  if (phoneImgs.length && deskImgs.length)
+    // A desktop shot and a phone shot of the same product: side by side, not a carousel.
+    return el('div', { class: 'media paired' },
+      ...deskImgs.map(n => pic(n, `${p.name}, desktop`)),
+      ...phoneImgs.map(n => pic(n, `${p.name}, phone`, '', true)));
+  const track = el('div', { class: 'track2' }, ...p.images.map((n, i) => pic(n, `${p.name}, screen ${i + 1}`, '', isPhoneShot(n))));
   const box = el('div', { class: 'media show' + (p.phones ? ' phones' : '') }, el('div', { class: 'window' }, track));
   if (p.images.length < 2) return box;
   let i = 0, seen = false;
@@ -46,7 +57,7 @@ const rows = (id, list) => q(id).append(...list.map(([t, d, when]) => el('li', {
 rows('#certs', C.certificates); rows('#exp', C.experience);
 for (const d of C.designs)
   q('#designs').append(el('div', { class: 'set' }, el('h3', { text: d.name }), el('p', { text: d.text }),
-    el('div', { class: 'shelf' + (d.phones ? ' phones' : d.mix ? ' mix' : '') }, ...d.images.map((n, i) => pic(n, `${d.name}, ${i + 1}`)))));
+    el('div', { class: 'shelf' + (d.phones ? ' phones' : d.mix ? ' mix' : '') }, ...d.images.map((n, i) => pic(n, `${d.name}, ${i + 1}`, isPhoneShot(n) ? '' : 'wide', isPhoneShot(n))))));
 
 q('#write').href = 'mailto:' + C.email; q('#write').textContent = C.email;
 q('#socials').append(out('GitHub', C.github), out('LinkedIn', C.linkedin), el('a', { href: '#top', text: 'Back to top' }));

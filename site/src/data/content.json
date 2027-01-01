@@ -77,9 +77,9 @@
   "designIntro": "Interfaces designed in Figma, and the screens of my own apps. Open any picture to see all of it.",
   "designs": [
     { "name": "National Portal redesign", "text": "An entry for the a2i UI Design Challenge, designed with Labiba Rahman.",
-      "images": ["a2i-1", "a2i-3", "a2i-2", "a2i-4"], "mix": true },
+      "images": ["a2i-1", "a2i-3", "a2i-mobile-1", "a2i-mobile-2"], "mix": true },
     { "name": "Rent & Nest redesign", "text": "Screens for customers: exploring the map, booking, paying and checking an agreement.",
-      "images": ["rentnest-board-1", "rentnest-board-2", "rentnest-board-3", "rentnest-desktop"] },
+      "images": ["rentnest-desktop", "rentnest-phone-01", "rentnest-phone-02", "rentnest-phone-03", "rentnest-phone-04", "rentnest-phone-05", "rentnest-phone-06", "rentnest-phone-07", "rentnest-phone-08", "rentnest-phone-09", "rentnest-phone-10", "rentnest-phone-11", "rentnest-phone-12", "rentnest-phone-13", "rentnest-phone-14", "rentnest-phone-15", "rentnest-phone-16", "rentnest-phone-17", "rentnest-phone-18", "rentnest-phone-19", "rentnest-phone-20", "rentnest-phone-21", "rentnest-phone-22"], "phones": true },
     { "name": "Butler AI interface", "text": "A dark, voice-first interface for a personal assistant.",
       "images": ["butler-login", "butler-today", "butler-listening", "butler-speaking", "butler-chat", "butler-tasks"], "phones": true }
   ],
