@@ -57,7 +57,11 @@ window.stopShows = v => stopped = v;
 const openProject = id => { const a = q('#p-' + id); a.querySelector('details').open = true; a.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' }); a.querySelector('summary').focus({ preventScroll: true }); };
 const ribbon = startRibbon(q('#ribbon'), C.projects, still, openProject);
 const paint = startPaint(q('#paint2'), q('.band2'), still);
-q('#pause').addEventListener('click', () => { const stopped = q('#pause').textContent.startsWith('Play'); ribbon.pause(stopped); paint.pause(stopped); window.stopShows(stopped); });
+// subtle paint waves marking the seams between sections, alternating sides
+const seams = [['#paintA', '#seamA', 'left'], ['#paintB', '#seamB', 'right'], ['#paintC', '#seamC', 'left']]
+  .map(([canvasSel, bandSel, side]) => { const el = q(canvasSel), band = q(bandSel); if (!el || !band) return null; const p = startPaint(el, band, still); p.side(side); return p; })
+  .filter(Boolean);
+q('#pause').addEventListener('click', () => { const stopped = q('#pause').textContent.startsWith('Play'); ribbon.pause(stopped); paint.pause(stopped); seams.forEach(p => p.pause(stopped)); window.stopShows(stopped); });
 // blocks rise into place as they are scrolled to
 if (!still) {
   const rise = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('here'); rise.unobserve(e.target); setTimeout(() => e.target.classList.remove('arrive', 'here'), 900); } }), { rootMargin: '0px 0px -8% 0px' });
