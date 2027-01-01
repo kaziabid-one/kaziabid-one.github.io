@@ -41,14 +41,16 @@ if(!still)setInterval(()=>{if(paused||document.hidden)return;key.className='out'
 const wave=startWave($('#wave'),$('.copy'),still);
 const paint=startPaint($('#paint'),$('.band'),still);
 const meter=$('.meter'),pin=$('.meter-pin');
-if(meter&&pin&&!still){
+if(meter&&pin){
  let on=true,mt;
  const glide=()=>{pin.style.left=(8+Math.random()*84)+'%';mt=setTimeout(glide,1300+Math.random()*1700)};
  new IntersectionObserver(e=>{on=e[0].isIntersecting;if(on){if(!mt)mt=setTimeout(glide,1300+Math.random()*1700)}else{clearTimeout(mt);mt=null}}).observe(meter);
  document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(mt);mt=null}else if(on&&!mt)mt=setTimeout(glide,400)});
 }
-const label=()=>$('#pause').textContent=paused?'Play motion':'Pause motion';label();
-$('#pause').onclick=()=>{paused=!paused;wave.pause(paused);paint.pause(paused);label()};
+const pauseBtn=$('#pause');
+const setHidden=(e,v)=>v?e.setAttribute('hidden',''):e.removeAttribute('hidden');
+const label=()=>{const t=paused?'Play motion':'Pause motion';pauseBtn.setAttribute('aria-label',t);pauseBtn.querySelector('.tip').textContent=t;setHidden(pauseBtn.querySelector('.icon-pause'),paused);setHidden(pauseBtn.querySelector('.icon-play'),!paused)};label();
+pauseBtn.onclick=()=>{paused=!paused;wave.pause(paused);paint.pause(paused);label()};
 let t;const say=m=>{$('#note').textContent=m;clearTimeout(t);t=setTimeout(()=>$('#note').textContent='',3000)};
 $('#cv').onclick=()=>CONTENT.cvFile?open(CONTENT.cvFile,'_blank'):say('The CV file is not added yet.');
 $('#mail').onclick=()=>location.href='mailto:'+CONTENT.email;

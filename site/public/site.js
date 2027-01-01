@@ -7,13 +7,16 @@ const out = (t, u) => el('a', { href: u, target: '_blank', rel: 'noopener', text
 const big = q('#big'), bigBody = q('#big div');
 const src = n => IMAGE_URLS[n] || `img/${n}.jpg`;
 // A phone-shaped screenshot: shown in the flat phone mockup, not a plain picture frame.
-const isPhoneShot = n => /butler|phone|mobile/.test(n);
+// "mobile" is excluded: those are full-page scroll captures, not single screens.
+const isPhoneShot = n => /butler|phone/.test(n);
 const pic = (n, label, cls = '', phone = false) => {
   const inner = phone
-    ? el('span', { class: 'phone-mock' }, el('span', { class: 'device' }, el('span', { class: 'screen' }, el('img', { src: src(n), alt: label, loading: 'lazy' })), el('span', { class: 'notch' }), el('span', { class: 'btn vol1' }), el('span', { class: 'btn vol2' }), el('span', { class: 'btn pwr' })))
+    ? el('span', { class: 'phone-mock' }, el('span', { class: 'device' }, el('span', { class: 'screen' }, el('img', { class: 'fill', src: src(n), alt: '', 'aria-hidden': 'true' }), el('img', { class: 'shot', src: src(n), alt: label, loading: 'lazy' })), el('span', { class: 'notch' }), el('span', { class: 'btn vol1' }), el('span', { class: 'btn vol2' }), el('span', { class: 'btn pwr' })))
     : el('img', { src: src(n), alt: label, loading: 'lazy' });
   const b = el('button', { class: ['pic', phone ? 'phone' : '', cls].filter(Boolean).join(' '), type: 'button', 'aria-label': 'Open picture: ' + label }, inner);
   b.onclick = () => { bigBody.replaceChildren(el('img', { src: src(n), alt: label })); big.className = isPhoneShot(n) ? 'narrow' : ''; big.showModal(); big.scrollTop = 0; };
+  // A full-page capture is much taller than a single screen: give it its own shape instead of squeezing it flat.
+  if (!phone) { const img = inner, mark = () => { if (img.naturalHeight > img.naturalWidth * 2.4) b.classList.add('tallshot') }; img.complete ? mark() : img.addEventListener('load', mark, { once: true }); }
   return b;
 };
 big.querySelector('button').onclick = () => big.close();
