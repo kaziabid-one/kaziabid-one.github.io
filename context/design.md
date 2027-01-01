@@ -9,6 +9,7 @@ Page order: opening, sliding project strip, Projects, Certificates and education
 - Projects with several pictures show a slideshow. Hover gives a slight zoom and glass effect.
 - Wave colours as static background design in the content sections; headings and text have some styling.
 - Below the hero, most sections (project strip, Projects, Experience) are deep navy/charcoal with light text; Certificates and Design work stay light, for rhythm. Project info cards and ribbon cards stay frosted-white/dark-text regardless of section. Four animated wave-seam strips (paint.js) mark the section boundaries, paused off screen.
+- One flat phone mockup (straight-on, thin metallic rim, Dynamic Island, side buttons) is reused everywhere a phone screenshot appears: the hero's floating phones, project mockups and design shelves. The Butler AI project gets a lighter, glowing backdrop so its black screens and the rim stay visible. A bright white wave line winds behind the Projects list, from each description to its mockup to the next.
 - Red only on the Open my CV, Email me and Copy my address buttons (solid red) and tiny accents.
 - Footer: the paint runs down the empty right side.
 - Desktop uses the full width. Phones get a plain downward scroll with lighter motion.

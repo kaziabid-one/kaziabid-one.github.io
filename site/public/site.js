@@ -10,7 +10,7 @@ const src = n => IMAGE_URLS[n] || `img/${n}.jpg`;
 const isPhoneShot = n => /butler|phone|mobile/.test(n);
 const pic = (n, label, cls = '', phone = false) => {
   const inner = phone
-    ? el('span', { class: 'phone-mock' }, el('span', { class: 'device' }, el('span', { class: 'screen' }, el('img', { src: src(n), alt: label, loading: 'lazy' })), el('span', { class: 'notch' })))
+    ? el('span', { class: 'phone-mock' }, el('span', { class: 'device' }, el('span', { class: 'screen' }, el('img', { src: src(n), alt: label, loading: 'lazy' })), el('span', { class: 'notch' }), el('span', { class: 'btn vol1' }), el('span', { class: 'btn vol2' }), el('span', { class: 'btn pwr' })))
     : el('img', { src: src(n), alt: label, loading: 'lazy' });
   const b = el('button', { class: ['pic', phone ? 'phone' : '', cls].filter(Boolean).join(' '), type: 'button', 'aria-label': 'Open picture: ' + label }, inner);
   b.onclick = () => { bigBody.replaceChildren(el('img', { src: src(n), alt: label })); big.className = isPhoneShot(n) ? 'narrow' : ''; big.showModal(); big.scrollTop = 0; };
